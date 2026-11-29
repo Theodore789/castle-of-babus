@@ -1,0 +1,57 @@
+### THE CASTLE OF BABUS ###
+
+PYTHON OBJECTS: STR, INT, LIST, DICT
+
+
+COMPETITIVE CARD-PLAYING GAME WHICH DRAWS ITS INSPIRATION FROM THE POPULAR CARD GAME
+'HEARTHSTONE', CREATED AND PUBLISHED BY BLIZZARD IN 2014
+
+9 PLAYERS COMPETE FOR THE THRONE OF 'CASTLE BABUS', THE STRONGEST RULING AUTHORITY
+IN THE CENTRAL LANDS
+--
+CHARACTER CLASSES: 
+Knight, Sorcerer, Divine protector, 
+Elf prince, Forest spirit, 
+Erebus Knight, Soulraiser, 
+Fiend, Hob goblin, 
+
+--
+DECK: 
+30 cards, pre-assembled by the player
+
+CARD TYPES: 
+minions, spells, secrets, character cards, unique cards.
+
+--
+PVP: 
+each player has 30 hp and must eliminate the other players by depleting 
+their hp values.
+
+--
+RANK: 
+bronze, silver, gold, diamond, master, challenger.
+
+--
+SHOP: 
+players can buy crafting materials, whole cards
+
+--
+CURRENCY: 
+royal slabs, crafting materials
+
+HOW TO GET: 
+player performance, number of wins, feats of astonishment.
+
+--
+LEADERBOARD: 
+awards prestige, materials and currency
+
+--
+PLAYER INFO COLLECTED: 
+name, class, deck, rank, leaderboard standing, currency.
+
+--
+CARD CRAFTING: 
+copper fragment, smalted ore, wild dandaberry, 
+dragon tooth, undead bone, dread eye, phoenix feather, 
+spectral residue, angel dust
