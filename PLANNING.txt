@@ -6,7 +6,8 @@ ROGUELIKE DECK-BUILDING GAME WHICH DRAWS ITS INSPIRATION FROM THE POPULAR CARD G
 UNDERTAKE THE GRUELLING TASK OF REACHING THE TOP OF 'THE CASTLE OF BABUS', AND BECOME
 ITS SUPREME RULER, THROUGH EXPLORATION, INTENSE BATTLES, AND UNFORGIVING BOSS-FIGHTS.
 WILL YOU MAKE IT TO THE TOP?
---
+
+-
 CHARACTER:
 YOU
 
@@ -15,41 +16,56 @@ DECK:
 10 cards, pre-assembled by the player.
 
 CARD TYPES: 
-minions, spells, unique cards.
+weapons: sword, axe, bow, dagger, spear
+spells: scroll
 
 AVAILABLE CARDS:
-common: forest spirit, fire spell, foot-soldier, rusted dagger, crossbow, frost spell, lower heal
-rare: iron cleaver, bespoke gauntlets, lightning spell, greater heal, stagg spirit, goblin chieftain, dragonling
-epic: decimation spell, tornado spell, arcane tutor, sword of the prince, elf bow, infernal steed, undead army
-legendary: axe of liberation, bow of luminity, spell of ages, royal guard Alphonse, the Deceiver, princess Ludmilla, cataclysm spell
+common: fire spell (scroll), rusted dagger (dagger), crossbow (bow), 
+frost spell (scroll), lower heal (scroll), novice blade (sword), 
+soldier spear (spear), brute axe (axe)
+
+rare: iron cleaver (axe), claymore (sword), lightning spell (scroll), 
+greater heal (scroll), dragon spear (spear), pristine bow (bow)
+
+epic: decimation spell (scroll), tornado spell (scroll), sword of luminity (sword), 
+elf bow (bow), spear of heaven (spear)
+
+legendary: 
+prince Alphonse (axe), tome of ages (scroll), 
+the Deceiver (dagger), princess Ludmilla (bow)
 
 CARD RARITY:
-common, rare, epic, legendary
+common (8), rare (6), epic (5), legendary (4)
 
---
+CARD CONSTRAINT:
+10 cards maximum 
+5 common cards on the starting room
+
+---
 SHOP: 
 buy crafting materials and whole cards.
 
---
+----
 CURRENCY: 
 royal slabs, crafting materials.
 
 HOW TO GET: 
-number of battles won, exploration
+rewards after each room
 
---
+-----
 CARD CRAFTING: 
 copper fragment, smalted ore, wild dandaberry, 
 dragon tooth, undead bone, dread eye, phoenix feather, 
-spectral residue, angel dust.
+spectral residue, angelic dust.
 
---
+------
 PLAYER INFO COLLECTED: 
 name, deck, current room, currency.
 
---
+-------
 PYTHON OBJECTS: STR, INT, LIST, DICT
 
+--------
 BRANCHING PATHS:
 begin at the starting room, but then choose to which room
 you want to go and explore next.
@@ -68,11 +84,13 @@ boss room: hard monster boss with minions
 shop room: spend materials and currency to craft and buy new cards
 end-boss room: final boss fight with babus
 
+---------
 GAMEPLAY:
 greeting, state player name, introductory lore text, 
 show the starting room node: intro battle with the
-basic 10-card deck, then: choose your path (room), win by reaching 
+basic 5-card deck, then: choose your path (room), win by reaching 
 the room of Babus (end-boss room) and defeating him.
 
+----------
 MAP:
 graph-based, first node: starting point, last node: end point
