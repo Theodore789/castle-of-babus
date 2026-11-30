@@ -1,57 +1,78 @@
 ### THE CASTLE OF BABUS ###
 
-PYTHON OBJECTS: STR, INT, LIST, DICT
+ROGUELIKE DECK-BUILDING GAME WHICH DRAWS ITS INSPIRATION FROM THE POPULAR CARD GAMES
+'SLAY THE SPIRE' (MEGA CRIT, 2019) AND 'INSCRYPTION' (DANIEL MULLINS GAMES, 2021)
 
-
-COMPETITIVE CARD-PLAYING GAME WHICH DRAWS ITS INSPIRATION FROM THE POPULAR CARD GAME
-'HEARTHSTONE', CREATED AND PUBLISHED BY BLIZZARD IN 2014
-
-9 PLAYERS COMPETE FOR THE THRONE OF 'CASTLE BABUS', THE STRONGEST RULING AUTHORITY
-IN THE CENTRAL LANDS
+UNDERTAKE THE GRUELLING TASK OF REACHING THE TOP OF 'THE CASTLE OF BABUS', AND BECOME
+ITS SUPREME RULER, THROUGH EXPLORATION, INTENSE BATTLES, AND UNFORGIVING BOSS-FIGHTS.
+WILL YOU MAKE IT TO THE TOP?
 --
-CHARACTER CLASSES: 
-Knight, Sorcerer, Divine protector, 
-Elf prince, Forest spirit, 
-Erebus Knight, Soulraiser, 
-Fiend, Hob goblin, 
+CHARACTER:
+YOU
 
 --
 DECK: 
-30 cards, pre-assembled by the player
+10 cards, pre-assembled by the player.
 
 CARD TYPES: 
-minions, spells, secrets, character cards, unique cards.
+minions, spells, unique cards.
 
---
-PVP: 
-each player has 30 hp and must eliminate the other players by depleting 
-their hp values.
+AVAILABLE CARDS:
+common: forest spirit, fire spell, foot-soldier, rusted dagger, crossbow, frost spell, lower heal
+rare: iron cleaver, bespoke gauntlets, lightning spell, greater heal, stagg spirit, goblin chieftain, dragonling
+epic: decimation spell, tornado spell, arcane tutor, sword of the prince, elf bow, infernal steed, undead army
+legendary: axe of liberation, bow of luminity, spell of ages, royal guard Alphonse, the Deceiver, princess Ludmilla, cataclysm spell
 
---
-RANK: 
-bronze, silver, gold, diamond, master, challenger.
+CARD RARITY:
+common, rare, epic, legendary
 
 --
 SHOP: 
-players can buy crafting materials, whole cards
+buy crafting materials and whole cards.
 
 --
 CURRENCY: 
-royal slabs, crafting materials
+royal slabs, crafting materials.
 
 HOW TO GET: 
-player performance, number of wins, feats of astonishment.
-
---
-LEADERBOARD: 
-awards prestige, materials and currency
-
---
-PLAYER INFO COLLECTED: 
-name, class, deck, rank, leaderboard standing, currency.
+number of battles won, exploration
 
 --
 CARD CRAFTING: 
 copper fragment, smalted ore, wild dandaberry, 
 dragon tooth, undead bone, dread eye, phoenix feather, 
-spectral residue, angel dust
+spectral residue, angel dust.
+
+--
+PLAYER INFO COLLECTED: 
+name, deck, current room, currency.
+
+--
+PYTHON OBJECTS: STR, INT, LIST, DICT
+
+BRANCHING PATHS:
+begin at the starting room, but then choose to which room
+you want to go and explore next.
+
+AVAILABLE ROOMS:
+starting room (intro battle), battle room, danger room, 
+secret room, boss room, shop room, 
+end-boss room.
+
+ROOM DESCRIPTIONS:
+starting room: the introductory battle
+battle room: slay the monsters of the room
+danger room: high risk, high reward
+secret room: contains treasure or a nightmarish surprise
+boss room: hard monster boss with minions
+shop room: spend materials and currency to craft and buy new cards
+end-boss room: final boss fight with babus
+
+GAMEPLAY:
+greeting, state player name, introductory lore text, 
+show the starting room node: intro battle with the
+basic 10-card deck, then: choose your path (room), win by reaching 
+the room of Babus (end-boss room) and defeating him.
+
+MAP:
+graph-based, first node: starting point, last node: end point
