@@ -1,33 +1,36 @@
-print("WELCOME TO THE CASTLE OF BABUS")
-print("In a faraway land, there stands a castle like no other...")
-print("It beckons brave souls to dare to probe into its secrets...")
-print("The castle walls tell of a grim tale...")
-print("...of when Babus the deceiver took prince Alphonse's life...")
-print("...all for the unimaginable glory of the castle throne...")
-print("...now belonging to THE CASTLE OF BABUS")
+def play_card(card, player, enemy):
+    if "heal" in card:
+        player["hp"] = min(player["max_hp"], player["hp"] + card["heal"])
+    else:
+        enemy["hp"] = max(0, enemy["hp"] - card["damage"])
 
 
-materials = {"copper fragment": 0,
-             "smalted ore": 0,
-             "wild dandaberry": 0,
-             "dragon tooth": 0,
-             "undead bone": 0,
-             "dread eye": 0,
-             "phoenix feather": 0,
-             "spectral residue": 0,
-             "angelic dust": 0
-             }
+def print_intro():
+    for line in intro_lines:
+        print(line)
 
-player_info = {"name": "",
-               "deck": ["novice blade", "fire spell", 
-                        "lower heal", "rusted dagger", 
-                        "crossbow"
-                        ],
-                "current room": "",
-                "currency": 0
-               }
 
-player_info["name"] = "Theo"  # TEMP: skip typing while testing
+intro_lines = [
+    "WELCOME TO THE CASTLE OF BABUS", 
+    "In a faraway land, there stands a castle like no other...", 
+    "It beckons brave souls to dare to probe into its secrets...", 
+    "The castle walls tell of a grim tale...", 
+    "...of when Babus the deceiver took prince Alphonse's life...", 
+    "...all for the unimaginable glory of the castle throne...", 
+    "...now belonging to THE CASTLE OF BABUS"
+]
+
+materials = {
+    "copper fragment": 0, 
+    "smalted ore": 0, 
+    "wild dandaberry": 0, 
+    "dragon tooth": 0, 
+    "undead bone": 0, 
+    "dread eye": 0, 
+    "phoenix feather": 0, 
+    "spectral residue": 0, 
+    "angelic dust": 0
+}
 
 common_cards = [
     "fire spell", "rusted dagger", 
@@ -52,8 +55,6 @@ legendary_cards = [
     "the Deceiver", "princess Ludmilla"
 ]
 
-print(player_info)
-
 starting_cards = [
     {"name": "novice blade", "type": "sword", "damage": 6},
     {"name": "fire spell", "type": "scroll", "damage": 8}, 
@@ -62,9 +63,26 @@ starting_cards = [
     {"name": "crossbow", "type": "bow", "damage": 3}
 ]
 
-for card in starting_cards:
-    if "heal" in card:
-        print(f"{card['name']} ({card['type']}): heals {card['heal']}")
-    else:
-        print(f"{card['name']} ({card['type']}): {card['damage']} damage")
+player = {
+    "name": "", 
+    "hp": 10,
+    "max_hp": 20, 
+    "deck": starting_cards, 
+    "current room": "", 
+    "currency": 0
+}
 
+player["name"] = "Theo"  # TEMP: skip typing while testing
+print(player)
+
+enemies = [
+    {"name": "skeleton", "hp": 30, "damage": 7}, 
+    {"name": "bat", "hp": 14, "damage": 6},
+    {"name": "spider", "hp": 13, "damage": 5}
+]
+
+target = enemies[0]
+
+for card in player["deck"]:
+    play_card(card, player, target)
+    print(player["hp"], target["hp"])
