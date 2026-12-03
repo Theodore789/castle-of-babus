@@ -5,6 +5,10 @@ def play_card(card, player, enemy):
         enemy["hp"] = max(0, enemy["hp"] - card["damage"])
 
 
+def enemy_attack(enemy, player):
+    player["hp"] = max(0, player["hp"] - enemy["damage"])
+        
+
 def print_intro():
     for line in intro_lines:
         print(line)
@@ -81,8 +85,14 @@ enemies = [
     {"name": "spider", "hp": 13, "damage": 5}
 ]
 
+print_intro()
+
 target = enemies[0]
 
 for card in player["deck"]:
     play_card(card, player, target)
-    print(player["hp"], target["hp"])
+    print(f"player hp: {player["hp"]}, enemy hp after player's attack: {target["hp"]} after using {card["name"]}")
+
+for enemy in enemies:
+    enemy_attack(enemy, player)
+    print(f"{enemy["name"]} damage: {enemy["damage"]}, player hp: {player["hp"]}")
