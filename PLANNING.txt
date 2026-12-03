@@ -90,7 +90,6 @@ greeting, state player name, introductory lore text,
 show the starting room node: intro battle with the
 basic 5-card deck, then: choose your path (room), win by reaching 
 the room of Babus (end-boss room) and defeating him.
-
 ----------
 MAP:
 graph-based, first node: starting point, last node: end point
