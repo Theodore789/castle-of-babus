@@ -56,15 +56,15 @@ print(player_info)
 
 starting_cards = [
     {"name": "novice blade", "type": "sword", "damage": 6},
-     {"name": "fire spell", "type": "scroll", "damage": 8},
-     {"name": "lower heal", "type": "scroll", "heal": 5},
-     {"name": "rusted dagger", "type": "dagger", "damage": 4},
-     {"name": "crossbow", "type": "bow", "damage": 3}
+    {"name": "fire spell", "type": "scroll", "damage": 8}, 
+    {"name": "lower heal", "type": "scroll", "heal": 5}, 
+    {"name": "rusted dagger", "type": "dagger", "damage": 4}, 
+    {"name": "crossbow", "type": "bow", "damage": 3}
 ]
 
 for card in starting_cards:
-    if card["name"] == "lower heal":
-        print(f"{card["name"]} ({card["type"]}): heals {card["heal"]}")
+    if "heal" in card:
+        print(f"{card['name']} ({card['type']}): heals {card['heal']}")
     else:
-        print(f"{card["name"]} ({card["type"]}): {card["damage"]} damage")
+        print(f"{card['name']} ({card['type']}): {card['damage']} damage")
 
