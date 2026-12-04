@@ -1,3 +1,8 @@
+def print_intro():
+    for line in intro_lines:
+        print(line)
+
+
 def play_card(card, player, enemy):
     if "heal" in card:
         player["hp"] = min(player["max_hp"], player["hp"] + card["heal"])
@@ -7,11 +12,28 @@ def play_card(card, player, enemy):
 
 def enemy_attack(enemy, player):
     player["hp"] = max(0, player["hp"] - enemy["damage"])
-        
+  
 
-def print_intro():
-    for line in intro_lines:
-        print(line)
+def battle(player, enemy):
+    while player["hp"] > 0 and enemy["hp"] > 0:
+        print(f"YOU: {player["hp"]} HP, ENEMY: {enemy["hp"]} HP")
+        print("AVAILABLE CARDS")
+        for number, card in enumerate(player["deck"], start=1):
+            print(number, card["name"])
+        choice = int(input("CHOOSE A CARD TO PLAY: ")) - 1
+        card = player["deck"][choice]
+        print(f"YOU CHOSE: {card['name']}")
+        play_card(card, player, enemy)
+        print("--YOUR TURN--")
+        print(f"YOUR TURN RESULTS: your hp {player['hp']}, enemy hp {enemy['hp']}")
+        if enemy["hp"] > 0:
+            print("--ENEMY TURN--")
+            enemy_attack(enemy, player)
+            print(f"ENEMY TURN RESULT: your hp {player['hp']}, enemy hp {enemy['hp']}")
+    if enemy["hp"] == 0:
+        print("YOU WON")
+    else:
+        print("YOU DIED")
 
 
 intro_lines = [
@@ -69,7 +91,7 @@ starting_cards = [
 
 player = {
     "name": "", 
-    "hp": 10,
+    "hp": 20,
     "max_hp": 20, 
     "deck": starting_cards, 
     "current room": "", 
@@ -77,22 +99,16 @@ player = {
 }
 
 player["name"] = "Theo"  # TEMP: skip typing while testing
-print(player)
 
 enemies = [
-    {"name": "skeleton", "hp": 30, "damage": 7}, 
-    {"name": "bat", "hp": 14, "damage": 6},
-    {"name": "spider", "hp": 13, "damage": 5}
+    {"name": "skeleton", "hp": 15, "damage": 8}, 
+    {"name": "bat", "hp": 8, "damage": 5},
+    {"name": "spider", "hp": 6, "damage": 4}
 ]
 
 print_intro()
-
+print("----------------------------------------")
 target = enemies[0]
 
-for card in player["deck"]:
-    play_card(card, player, target)
-    print(f"player hp: {player["hp"]}, enemy hp after player's attack: {target["hp"]} after using {card["name"]}")
-
-for enemy in enemies:
-    enemy_attack(enemy, player)
-    print(f"{enemy["name"]} damage: {enemy["damage"]}, player hp: {player["hp"]}")
+battle(player, enemies[0])
+print(f"RESULTS: {player["name"]}: {player["hp"]}/{player["max_hp"]} HP | enemy: {target["hp"]} HP")
