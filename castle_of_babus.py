@@ -15,29 +15,46 @@ def enemy_attack(enemy, player):
   
 
 def battle(player, enemy):
+    print("START OF BATTLE")
     while player["hp"] > 0 and enemy["hp"] > 0:
-        print(f"YOU: {player["hp"]} HP, ENEMY: {enemy["hp"]} HP")
+        print(f"YOU: {player['hp']} HP, ENEMY: {enemy['hp']} HP")
         print("AVAILABLE CARDS")
 
         for number, card in enumerate(player["deck"], start=1):
-            print(number, card["name"])
+            if "heal" in card:
+                print(f"{number}. {card['name']}: heals for {card['heal']}")
+            else:
+                print(f"{number}. {card['name']}: deals {card['damage']} damage")
 
         print("--YOUR TURN--")
         choice = int(input("CHOOSE A CARD TO PLAY: ")) - 1
         card = player["deck"][choice]
         print(f"YOU CHOSE: {card['name']}")
         play_card(card, player, enemy)
-        print(f"YOUR TURN RESULTS: your hp {player['hp']}, enemy hp {enemy['hp']}")
+        print(f"{card['damage']} DAMAGE DEALT")
+        print(f"YOUR TURN RESULTS: YOU: {player['hp']} HP, ENEMY: {enemy['hp']} HP")
 
         if enemy["hp"] > 0:
             print("--ENEMY TURN--")
             enemy_attack(enemy, player)
-            print(f"ENEMY TURN RESULT: your hp {player['hp']}, enemy hp {enemy['hp']}")
+            print(f"{enemy['damage']} DAMAGE TAKEN")
+            print(f"ENEMY TURN RESULT: YOU: {player['hp']} HP, ENEMY: {enemy['hp']} HP")
 
     if enemy["hp"] == 0:
         print("YOU WON")
+        print(f"ROYAL SLABS GAINED: {player['currency']}, NEW MATERIALS GAINED: {player['materials']}")
+        player["currency"] += 3
+        player["materials"]["copper fragment"] += 3 
     else:
         print("YOU DIED")
+        print("YOUR FOOLISHNESS HAS COST YOU EVERYTHING")
+        player["currency"] = 0 
+        for materials in player["materials"]:
+            player[materials] = 0
+    print("END OF BATTLE")
+    print(f"RESULTS: {player['name']}: {player['hp']}/{player['max_hp']} HP | enemy: {target['hp']} HP")
+    player["hp"] = player["max_hp"]
+    print(f" YOUR HP: {player['hp']}")
 
 
 intro_lines = [
@@ -47,7 +64,7 @@ intro_lines = [
     "The castle walls tell of a grim tale...", 
     "...of when Babus the deceiver took prince Alphonse's life...", 
     "...all for the unimaginable glory of the castle throne...", 
-    "...now belonging to THE CASTLE OF BABUS"
+    "...now belonging to THE CASTLE OF BABUS!"
 ]
 
 materials = {
@@ -88,7 +105,7 @@ legendary_cards = [
 starting_cards = [
     {"name": "novice blade", "type": "sword", "damage": 7},
     {"name": "fire spell", "type": "scroll", "damage": 8}, 
-    {"name": "lower heal", "type": "scroll", "heal": 9}, 
+    {"name": "lower heal", "type": "scroll", "heal": 3}, 
     {"name": "rusted dagger", "type": "dagger", "damage": 7}, 
     {"name": "crossbow", "type": "bow", "damage": 6}
 ]
@@ -99,20 +116,20 @@ player = {
     "max_hp": 20, 
     "deck": starting_cards, 
     "current room": "", 
-    "currency": 0
+    "currency": 0,
+    "materials": materials
 }
 
 player["name"] = "Theo"  # TEMP: skip typing while testing
 
 enemies = [
-    {"name": "skeleton", "hp": 15, "damage": 8}, 
-    {"name": "bat", "hp": 8, "damage": 5},
-    {"name": "spider", "hp": 6, "damage": 4}
+    {"name": "skeleton", "hp": 15, "damage": 10}, 
+    {"name": "bat", "hp": 12, "damage": 7},
+    {"name": "spider", "hp": 11, "damage": 6}
 ]
 
 print_intro()
 print("----------------------------------------")
 target = enemies[0]
 
-battle(player, enemies[0])
-print(f"RESULTS: {player["name"]}: {player["hp"]}/{player["max_hp"]} HP | enemy: {target["hp"]} HP")
+battle(player, target)
