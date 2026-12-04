@@ -62,9 +62,6 @@ spectral residue, angelic dust.
 PLAYER INFO COLLECTED: 
 name, deck, current room, currency.
 
--------
-PYTHON OBJECTS: STR, INT, LIST, DICT
-
 --------
 BRANCHING PATHS:
 begin at the starting room, but then choose to which room
@@ -78,8 +75,8 @@ end-boss room.
 ROOM DESCRIPTIONS:
 starting room: the introductory battle
 battle room: slay the monsters of the room
-danger room: high risk, high reward
-secret room: contains treasure or a nightmarish surprise
+danger room: contains treasure or a nightmarish surprise
+secret room: secret!
 boss room: hard monster boss with minions
 shop room: spend materials and currency to craft and buy new cards
 end-boss room: final boss fight with babus
@@ -93,3 +90,19 @@ the room of Babus (end-boss room) and defeating him.
 ----------
 MAP:
 graph-based, first node: starting point, last node: end point
+
+BATTLE: DONE
+NEXT: 
+    IF WIN, RANDOMLY GET:
+        MATERIALS
+        CURRENCY
+        XP POINTS
+
+    IF LOSE --> RESET MATERIALS AND CURRENCY TO 0 AND
+                BEGIN AGAIN FROM THE STARTING ROOM
+
+WEIGH THE IMPORTANCE OF THE ENEMIES: 
+    ROOM LEVEL FROM 1-10
+    ENEMY LEVELS FROM 1-10
+    50% STRONGER EVERY LEVEL
+    50% MORE MATERIALS AND CURRENCY AT EACH ROOM
