@@ -1,3 +1,6 @@
+import random
+
+
 def print_intro():
     for line in intro_lines:
         print(line)
@@ -15,46 +18,62 @@ def enemy_attack(enemy, player):
   
 
 def battle(player, enemy):
+    hand = player["deck"].copy()
     print("START OF BATTLE")
     while player["hp"] > 0 and enemy["hp"] > 0:
         print(f"YOU: {player['hp']} HP, ENEMY: {enemy['hp']} HP")
         print("AVAILABLE CARDS")
 
-        for number, card in enumerate(player["deck"], start=1):
+        for number, card in enumerate(hand, start=1):
             if "heal" in card:
                 print(f"{number}. {card['name']}: heals for {card['heal']}")
             else:
                 print(f"{number}. {card['name']}: deals {card['damage']} damage")
 
-        print("--YOUR TURN--")
         choice = int(input("CHOOSE A CARD TO PLAY: ")) - 1
         card = player["deck"][choice]
+        card = hand.pop(choice)
+
+        print("------------------------------")
+        print("--YOUR TURN--")
         print(f"YOU CHOSE: {card['name']}")
         play_card(card, player, enemy)
-        print(f"{card['damage']} DAMAGE DEALT")
+        if "heal" in card:
+            print(f"RESTORED {card['heal']} HP")
+        else:
+            print(f"{card['damage']} DAMAGE DEALT")
         print(f"YOUR TURN RESULTS: YOU: {player['hp']} HP, ENEMY: {enemy['hp']} HP")
 
         if enemy["hp"] > 0:
+            print("------------------------------")
             print("--ENEMY TURN--")
             enemy_attack(enemy, player)
             print(f"{enemy['damage']} DAMAGE TAKEN")
             print(f"ENEMY TURN RESULT: YOU: {player['hp']} HP, ENEMY: {enemy['hp']} HP")
-
+    print("------------------------------")
     if enemy["hp"] == 0:
-        print("YOU WON")
-        print(f"ROYAL SLABS GAINED: {player['currency']}, NEW MATERIALS GAINED: {player['materials']}")
+        print("YOU HAVE WON")
         player["currency"] += 3
-        player["materials"]["copper fragment"] += 3 
+        player["materials"]["copper fragment"] += 3
+        print("----------") 
+        print(f"ROYAL SLABS GAINED: {player['currency']}, NEW MATERIALS GAINED: {player['materials']}")
+        print("----------")
     else:
-        print("YOU DIED")
+        print("YOU HAVE DIED")
         print("YOUR FOOLISHNESS HAS COST YOU EVERYTHING")
-        player["currency"] = 0 
-        for materials in player["materials"]:
-            player[materials] = 0
+        player["currency"] = 0
+
+        for name in player["materials"]:
+            player["materials"][name] = 0
+
+        player["hp"] = player["max_hp"]
+
     print("END OF BATTLE")
-    print(f"RESULTS: {player['name']}: {player['hp']}/{player['max_hp']} HP | enemy: {target['hp']} HP")
-    player["hp"] = player["max_hp"]
-    print(f" YOUR HP: {player['hp']}")
+    print(f"RESULTS: {player['name']}: {player['hp']}/{player['max_hp']} HP | enemy: {enemy['hp']} HP")
+    if player["hp"] == player["max_hp"]:
+        print(f"--YOU RESTART YOUR JOURNEY WITH {player['hp']} HP--")
+    else:
+        print(f"--YOU CONTINUE YOUR JOURNEY WITH {player['hp']} HP REMAINING--")
 
 
 intro_lines = [
@@ -123,7 +142,7 @@ player = {
 player["name"] = "Theo"  # TEMP: skip typing while testing
 
 enemies = [
-    {"name": "skeleton", "hp": 15, "damage": 10}, 
+    {"name": "skeleton", "hp": 15, "damage": 7}, 
     {"name": "bat", "hp": 12, "damage": 7},
     {"name": "spider", "hp": 11, "damage": 6}
 ]
@@ -133,3 +152,5 @@ print("----------------------------------------")
 target = enemies[0]
 
 battle(player, target)
+
+random.choice(player["materials"], weights=[90, 85, 80, 75, 60, 50, 40, 20, 10])
