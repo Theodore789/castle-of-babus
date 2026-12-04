@@ -18,18 +18,22 @@ def battle(player, enemy):
     while player["hp"] > 0 and enemy["hp"] > 0:
         print(f"YOU: {player["hp"]} HP, ENEMY: {enemy["hp"]} HP")
         print("AVAILABLE CARDS")
+
         for number, card in enumerate(player["deck"], start=1):
             print(number, card["name"])
+
+        print("--YOUR TURN--")
         choice = int(input("CHOOSE A CARD TO PLAY: ")) - 1
         card = player["deck"][choice]
         print(f"YOU CHOSE: {card['name']}")
         play_card(card, player, enemy)
-        print("--YOUR TURN--")
         print(f"YOUR TURN RESULTS: your hp {player['hp']}, enemy hp {enemy['hp']}")
+
         if enemy["hp"] > 0:
             print("--ENEMY TURN--")
             enemy_attack(enemy, player)
             print(f"ENEMY TURN RESULT: your hp {player['hp']}, enemy hp {enemy['hp']}")
+
     if enemy["hp"] == 0:
         print("YOU WON")
     else:
@@ -82,11 +86,11 @@ legendary_cards = [
 ]
 
 starting_cards = [
-    {"name": "novice blade", "type": "sword", "damage": 6},
+    {"name": "novice blade", "type": "sword", "damage": 7},
     {"name": "fire spell", "type": "scroll", "damage": 8}, 
-    {"name": "lower heal", "type": "scroll", "heal": 5}, 
-    {"name": "rusted dagger", "type": "dagger", "damage": 4}, 
-    {"name": "crossbow", "type": "bow", "damage": 3}
+    {"name": "lower heal", "type": "scroll", "heal": 9}, 
+    {"name": "rusted dagger", "type": "dagger", "damage": 7}, 
+    {"name": "crossbow", "type": "bow", "damage": 6}
 ]
 
 player = {
