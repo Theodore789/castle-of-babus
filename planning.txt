@@ -106,3 +106,15 @@ WEIGH THE IMPORTANCE OF THE ENEMIES:
     ENEMY LEVELS FROM 1-10
     50% STRONGER EVERY LEVEL
     50% MORE MATERIALS AND CURRENCY AT EACH ROOM
+
+
+MATERIAL WEIGHTS: 
+copper fragment: 90
+smalted ore: 85
+wild dandaberry: 80
+undead bone:75
+dragon tooth: 60
+dread eye: 50
+phoenix feather: 40 
+spectral residue: 20 
+angelic dust: 10
