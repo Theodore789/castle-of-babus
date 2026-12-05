@@ -15,7 +15,18 @@ def play_card(card, player, enemy):
 
 def enemy_attack(enemy, player):
     player["hp"] = max(0, player["hp"] - enemy["damage"])
-  
+
+
+def choose_room():
+    rooms = random.sample(["battle room", "danger room", 
+                                 "secret room", "boss room"], 2)
+    print(f"AVAILABLE PATHS:")
+    for number, room in enumerate(rooms, start=1):
+        print(f"{number}. {room}")
+    choice = int(input("CHOOSE YOUR PATH: ")) - 1
+    print(f"YOU HAVE CHOSEN TO ENTER THE {room.upper()}")
+    return room
+
 
 def battle(player, enemy):
     hand = player["deck"].copy()
@@ -23,15 +34,14 @@ def battle(player, enemy):
     while player["hp"] > 0 and enemy["hp"] > 0:
         print(f"YOU: {player['hp']} HP, ENEMY: {enemy['hp']} HP")
         print("AVAILABLE CARDS")
-
         for number, card in enumerate(hand, start=1):
             if "heal" in card:
                 print(f"{number}. {card['name']}: heals for {card['heal']}")
             else:
                 print(f"{number}. {card['name']}: deals {card['damage']} damage")
 
+        if not hand: hand = player["deck"].copy()
         choice = int(input("CHOOSE A CARD TO PLAY: ")) - 1
-        card = player["deck"][choice]
         card = hand.pop(choice)
 
         print("------------------------------")
@@ -50,13 +60,21 @@ def battle(player, enemy):
             enemy_attack(enemy, player)
             print(f"{enemy['damage']} DAMAGE TAKEN")
             print(f"ENEMY TURN RESULT: YOU: {player['hp']} HP, ENEMY: {enemy['hp']} HP")
+
     print("------------------------------")
     if enemy["hp"] == 0:
         print("YOU HAVE WON")
-        player["currency"] += 3
-        player["materials"]["copper fragment"] += 3
+        player["currency"] += random.randint(1, 3)
+        drop = random.choices(["copper fragment", "smalted ore", 
+                               "wild dandaberry", "dragon tooth", 
+                               "undead bone", "dread eye", 
+                               "phoenix feather", "spectral residue", 
+                               "angelic dust"], 
+                               weights=[90, 85, 80, 75, 60, 50, 40, 20, 10])[0]
+          
+        player["materials"][drop] += 1
         print("----------") 
-        print(f"ROYAL SLABS GAINED: {player['currency']}, NEW MATERIALS GAINED: {player['materials']}")
+        print(f"ROYAL SLABS GAINED: {player['currency']}, NEW MATERIALS GAINED: {drop}")
         print("----------")
     else:
         print("YOU HAVE DIED")
@@ -70,10 +88,8 @@ def battle(player, enemy):
 
     print("END OF BATTLE")
     print(f"RESULTS: {player['name']}: {player['hp']}/{player['max_hp']} HP | enemy: {enemy['hp']} HP")
-    if player["hp"] == player["max_hp"]:
-        print(f"--YOU RESTART YOUR JOURNEY WITH {player['hp']} HP--")
-    else:
-        print(f"--YOU CONTINUE YOUR JOURNEY WITH {player['hp']} HP REMAINING--")
+
+    return enemy["hp"] == 0
 
 
 intro_lines = [
@@ -122,11 +138,17 @@ legendary_cards = [
 ]
 
 starting_cards = [
-    {"name": "novice blade", "type": "sword", "damage": 7},
-    {"name": "fire spell", "type": "scroll", "damage": 8}, 
-    {"name": "lower heal", "type": "scroll", "heal": 3}, 
-    {"name": "rusted dagger", "type": "dagger", "damage": 7}, 
+    {"name": "novice blade", "type": "sword", "damage": 5},
+    {"name": "fire spell", "type": "scroll", "damage": 6}, 
+    {"name": "lower heal", "type": "scroll", "heal": 5}, 
+    {"name": "rusted dagger", "type": "dagger", "damage": 4}, 
     {"name": "crossbow", "type": "bow", "damage": 6}
+]
+
+rooms = [
+    "battle room", "shop room"
+    "boss room", "secret room", 
+    "danger room"
 ]
 
 player = {
@@ -134,7 +156,7 @@ player = {
     "hp": 20,
     "max_hp": 20, 
     "deck": starting_cards, 
-    "current room": "", 
+    "current room": rooms, 
     "currency": 0,
     "materials": materials
 }
@@ -151,6 +173,12 @@ print_intro()
 print("----------------------------------------")
 target = enemies[0]
 
-battle(player, target)
+won = battle(player, target)
 
-random.choice(player["materials"], weights=[90, 85, 80, 75, 60, 50, 40, 20, 10])
+if won:
+    print(f"--YOU CONTINUE YOUR JOURNEY WITH {player['hp']} HP REMAINING--")
+    choose_room()
+
+else:
+    print(f"--YOU RESTART YOUR JOURNEY WITH {player['hp']} HP--")
+    battle(player, target)
