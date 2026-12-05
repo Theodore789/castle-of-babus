@@ -92,14 +92,6 @@ MAP:
 graph-based, first node: starting point, last node: end point
 
 BATTLE: DONE
-NEXT: 
-    IF WIN, RANDOMLY GET:
-        MATERIALS
-        CURRENCY
-        XP POINTS
-
-    IF LOSE --> RESET MATERIALS AND CURRENCY TO 0 AND
-                BEGIN AGAIN FROM THE STARTING ROOM
 
 WEIGH THE IMPORTANCE OF THE ENEMIES: 
     ROOM LEVEL FROM 1-10
@@ -118,3 +110,15 @@ dread eye: 50
 phoenix feather: 40 
 spectral residue: 20 
 angelic dust: 10
+
+
+1. starting room: 
+
+    2...9: win --> choose next room:
+        2 choices from 5 rooms
+
+
+
+    death --> reset hp, room
+
+10. final boss room
