@@ -18,12 +18,12 @@ def enemy_attack(enemy, player):
 
 
 def choose_room():
-    rooms = random.sample(["battle room", "danger room", 
-                                 "secret room", "boss room"], 2)
+    options = random.sample(rooms, 2)
     print(f"AVAILABLE PATHS:")
-    for number, room in enumerate(rooms, start=1):
+    for number, room in enumerate(options, start=1):
         print(f"{number}. {room}")
     choice = int(input("CHOOSE YOUR PATH: ")) - 1
+    room = options[choice]
     print(f"YOU HAVE CHOSEN TO ENTER THE {room.upper()}")
     return room
 
@@ -32,16 +32,19 @@ def battle(player, enemy):
     hand = player["deck"].copy()
     print("START OF BATTLE")
     while player["hp"] > 0 and enemy["hp"] > 0:
-        print(f"YOU: {player['hp']} HP, ENEMY: {enemy['hp']} HP")
+        print(f"YOU: {player['hp']} HP, {enemy["name"]}: {enemy['hp']} HP")
         print("AVAILABLE CARDS")
+        if not hand: hand = player["deck"].copy()
         for number, card in enumerate(hand, start=1):
             if "heal" in card:
                 print(f"{number}. {card['name']}: heals for {card['heal']}")
             else:
                 print(f"{number}. {card['name']}: deals {card['damage']} damage")
 
-        if not hand: hand = player["deck"].copy()
         choice = int(input("CHOOSE A CARD TO PLAY: ")) - 1
+        while choice < 0 or choice >= len(hand):
+            print("YOU DONT HAVE THAT CARD")
+            choice = int(input("CHOOSE A CARD FROM YOUR HAND: ")) - 1
         card = hand.pop(choice)
 
         print("------------------------------")
@@ -138,23 +141,23 @@ legendary_cards = [
 ]
 
 starting_cards = [
-    {"name": "novice blade", "type": "sword", "damage": 5},
+    {"name": "novice blade", "type": "sword", "damage": 1000},
     {"name": "fire spell", "type": "scroll", "damage": 6}, 
     {"name": "lower heal", "type": "scroll", "heal": 5}, 
     {"name": "rusted dagger", "type": "dagger", "damage": 4}, 
-    {"name": "crossbow", "type": "bow", "damage": 6}
+    {"name": "crossbow", "type": "bow", "damage": 1}
 ]
 
 rooms = [
-    "battle room", "shop room"
+    "battle room", "shop room",
     "boss room", "secret room", 
     "danger room"
 ]
 
 player = {
     "name": "", 
-    "hp": 20,
-    "max_hp": 20, 
+    "hp": 1,
+    "max_hp": 1, 
     "deck": starting_cards, 
     "current room": rooms, 
     "currency": 0,
@@ -162,6 +165,10 @@ player = {
 }
 
 player["name"] = "Theo"  # TEMP: skip typing while testing
+
+babus = {"name": "BABUS THE DECEIVER",
+         "hp": 20,
+         "damage": 15}
 
 enemies = [
     {"name": "skeleton", "hp": 15, "damage": 7}, 
@@ -171,14 +178,27 @@ enemies = [
 
 print_intro()
 print("----------------------------------------")
-target = enemies[0]
 
-won = battle(player, target)
+target = None
+room_number = 1
+while room_number <= 10:
+    print(f"ROOM {room_number}/10")
+    target = random.choice(enemies).copy()
+    if room_number == 10:
+        print("--FINAL ROOM: THE THRONE OF THE DECEIVER--")
+        print("MONGREL INTRUDER...YOUR DEATH AWAITS!")
+        print("It's time to finish this!")
+        target = babus.copy()
 
-if won:
-    print(f"--YOU CONTINUE YOUR JOURNEY WITH {player['hp']} HP REMAINING--")
-    choose_room()
+    won = battle(player, target)
+    if won:
+        room_number += 1
+        print(f"--YOU CONTINUE YOUR JOURNEY WITH {player['hp']} HP REMAINING--")
+        if room_number != 10:
+            choose_room()
+    else:
+        room_number = 1
+        print(f"--YOU RESTART YOUR JOURNEY WITH {player['hp']} HP--")
+        battle(player, target)
 
-else:
-    print(f"--YOU RESTART YOUR JOURNEY WITH {player['hp']} HP--")
-    battle(player, target)
+print("YOU HAVE CONQUERED THE CASTLE OF BABUS")
