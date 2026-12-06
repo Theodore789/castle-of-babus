@@ -27,8 +27,9 @@ soldier spear (spear), brute axe (axe)
 rare: iron cleaver (axe), claymore (sword), lightning spell (scroll), 
 greater heal (scroll), dragon spear (spear), pristine bow (bow)
 
-epic: decimation spell (scroll), tornado spell (scroll), sword of luminity (sword), 
-elf bow (bow), spear of heaven (spear)
+epic: decimation spell (scroll), tornado spell (scroll), 
+sword of luminity (sword), elf bow (bow), 
+spear of heaven (spear)
 
 legendary: 
 prince Alphonse (axe), tome of ages (scroll), 
@@ -132,11 +133,13 @@ make a function to implement the room (rooms 2-9, room stats not final):
 
 BATTLE ROOM: up the chance to spawn an additional enemy by 30% at the next room level
 
-DANGER ROOM: face strong enemies and get 2x currency and materials if win
+DANGER ROOM: face strong enemies and get 2x currency and materials,
+and a chance to get new cards if win
 
-SECRET ROOM: chance to get extra currency and materials, from 10% to 200%
+SECRET ROOM: beckon the deceased spirits of the castle for a chance to get a 10-200% bonus amount 
+of currency, materials and cards, but with a 5% chance to lose a random card from your deck 
 
-SHOP ROOM: select materials to buy and cards to buy-craft (randomised cards available) 
+SHOP ROOM: select materials to buy and cards to buy and/or craft (randomised cards available) 
 at a fixed cost for the entire duration of the game, using currency to buy materials
 but currency and/or materials to get new cards:
 e.g. 
@@ -145,13 +148,16 @@ rare card = royal slabs plus common and/or rare materials
 epic card = royal slabs plus rare and/or epic materials
 legendary = royal slabs plus legendary materials
 
-BOSS ROOM: picks a random boss to fight
+BOSS ROOM: picks a random boss to fight, 
+room completion rewards a lot of currency, materials and/or cards
 
 ---------
 OTHER TASKS:
 display the enemy level according to the room
 keep track of the total currency and materials
 add the cards acquired from the shop to the available pool of cards
-give stats to the rest of the cards
 balance the cards and the enemies
 make the shop
+all the cards must be acquirable in a single run
+add achievements
+make speedruning the game doable for the player (at the end of the list of to do tasks for now)
