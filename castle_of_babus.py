@@ -77,7 +77,7 @@ def battle(player, enemy):
           
         player["materials"][drop] += 1
         print("----------") 
-        print(f"ROYAL SLABS GAINED: {player['currency']}, NEW MATERIALS GAINED: {drop}")
+        print(f"ROYAL SLABS GAINED: {player["currency"]}, NEW MATERIALS GAINED: {drop}")
         print("----------")
     else:
         print("YOU HAVE DIED")
@@ -167,13 +167,28 @@ player = {
 player["name"] = "Theo"  # TEMP: skip typing while testing
 
 babus = {"name": "BABUS THE DECEIVER",
-         "hp": 20,
-         "damage": 15}
+         "hp": 100,
+         "damage": 50}
+
+bosses = [ 
+    {"name": "THE BUTCHER", "hp": 30, "damage": 15}, 
+    {"name": "THE CRIMSON KNIGHT", "hp": 60, "damage": 25}, 
+    {"name": "THE ABOMINATION", "hp": 75, "damage": 35}
+]
 
 enemies = [
-    {"name": "skeleton", "hp": 15, "damage": 7}, 
-    {"name": "bat", "hp": 12, "damage": 7},
-    {"name": "spider", "hp": 11, "damage": 6}
+    {"name": "skeleton", "hp": 10, "damage": 4}, 
+    {"name": "bat", "hp": 7, "damage": 3},
+    {"name": "spider", "hp": 5, "damage": 2},
+    {"name": "agile goblin", "hp": 11, "damage": 11}, 
+    {"name": "wolf", "hp": 5, "damage": 9}, 
+    {"name": "foot soldier", "hp": 9, "damage": 8},
+    {"name": "vampire", "hp": 10, "damage": 12}, 
+    {"name": "viper", "hp": 6, "damage": 13},
+    {"name": "zombie", "hp": 12, "damage": 11},
+    {"name": "ghost", "hp": 12, "damage": 8}, 
+    {"name": "undead archer", "hp": 8, "damage": 7},
+    {"name": "fabricator", "hp": 13, "damage": 14}
 ]
 
 print_intro()
