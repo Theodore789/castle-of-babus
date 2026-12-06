@@ -1,5 +1,8 @@
 import random
 
+TESTING = True
+start_hp = 1 if TESTING else 20
+
 
 def print_intro():
     for line in intro_lines:
@@ -26,6 +29,22 @@ def choose_room():
     room = options[choice]
     print(f"YOU HAVE CHOSEN TO ENTER THE {room.upper()}")
     return room
+
+
+def enter_room(room, player):
+    if room == "battle room":
+        enemy = random.choice(enemies).copy()
+        battle(player, enemy)
+    elif room == "danger room":
+        enemy = random.choice(danger).copy()
+        battle(player, enemy)
+    elif room == "boss room":
+        enemy = random.choice(bosses).copy()
+        battle(player, enemy)
+    else:
+        print("CURRENTLY IN PRODUCTION")
+        return True
+    return battle(player, enemy)
 
 
 def battle(player, enemy):
@@ -68,24 +87,21 @@ def battle(player, enemy):
     if enemy["hp"] == 0:
         print("YOU HAVE WON")
         player["currency"] += random.randint(1, 3)
-        drop = random.choices(["copper fragment", "smalted ore", 
-                               "wild dandaberry", "dragon tooth", 
-                               "undead bone", "dread eye", 
-                               "phoenix feather", "spectral residue", 
-                               "angelic dust"], 
-                               weights=[90, 85, 80, 75, 60, 50, 40, 20, 10])[0]
+        weights = [material["weight"] for material in player["materials"]]
+        drop = random.choices(player["materials"], 
+                               weights=weights)[0]
           
-        player["materials"][drop] += 1
+        drop["count"] += 1
         print("----------") 
-        print(f"ROYAL SLABS GAINED: {player["currency"]}, NEW MATERIALS GAINED: {drop}")
+        print(f"ROYAL SLABS GAINED: {player["currency"]}, NEW MATERIALS GAINED: {drop["name"]}")
         print("----------")
     else:
         print("YOU HAVE DIED")
         print("YOUR FOOLISHNESS HAS COST YOU EVERYTHING")
         player["currency"] = 0
 
-        for name in player["materials"]:
-            player["materials"][name] = 0
+        for mat in drop["count"]:
+            mat["count"] = 0
 
         player["hp"] = player["max_hp"]
 
@@ -105,39 +121,49 @@ intro_lines = [
     "...now belonging to THE CASTLE OF BABUS!"
 ]
 
-materials = {
-    "copper fragment": 0, 
-    "smalted ore": 0, 
-    "wild dandaberry": 0, 
-    "dragon tooth": 0, 
-    "undead bone": 0, 
-    "dread eye": 0, 
-    "phoenix feather": 0, 
-    "spectral residue": 0, 
-    "angelic dust": 0
-}
+materials = [
+    {"name": "copper fragment", "rarity": "common", "weight": 90, "price": 1, "count": 0}, 
+    {"name": "smalted ore", "rarity": "common", "weight": 85, "price": 2, "count": 0}, 
+    {"name": "wild dandaberry", "rarity": "rare", "weight": 75, "price": 3, "count": 0}, 
+    {"name": "undead bone", "rarity": "rare", "weight": 70, "price": 4, "count": 0}, 
+    {"name": "dragon tooth", "rarity": "rare", "weight": 65, "price": 5, "count": 0}, 
+    {"name": "phoenix feather", "rarity": "epic", "weight": 50, "price": 7, "count": 0}, 
+    {"name": "dread eye", "rarity": "epic", "weight": 40, "price": 8, "count": 0}, 
+    {"name": "spectral residue", "rarity": "legendary", "weight": 20, "price": 9, "count": 0}, 
+    {"name": "angelic dust", "rarity": "legendary", "weight": 10, "price": 10, "count": 0}
+]
 
 common_cards = [
-    "fire spell", "rusted dagger", 
-    "crossbow", "frost spell", 
-    "lower heal", "novice blade", 
-    "soldier spear", "brute axe"
+    {"name": "frost spell", "type": "scroll", "damage": 1000},
+    {"name": "soldier spear", "type": "spear", "damage": 6}, 
+    {"name": "brute axe", "type": "axe", "damage": 5}, 
+    {"name": "pocket knife", "type": "dagger", "damage": 4}, 
+    {"name": "invocation", "type": "scroll", "heal": 1}
 ]
 
 rare_cards = [
-    "iron cleaver", "claymore", "lightning spell", 
-    "greater heal", "dragon spear", "pristine bow"
+    {"name": "iron cleaver", "type": "axe", "damage": 1000},
+    {"name": "claymore", "type": "sword", "damage": 6}, 
+    {"name": "lightning spell", "type": "scroll", "damage": 5}, 
+    {"name": "greater heal", "type": "scroll", "heal": 4}, 
+    {"name": "dragon spear", "type": "spear", "damage": 1},
+    {"name": "long bow", "type": "bow", "damage": 1}
 ]
 
 epic_cards = [
-    "decimation spell", "tornado spell", 
-    "sword of luminity", "elf bow", 
-    "spear of heaven"
+    {"name": "decimation spell", "type": "scroll", "damage": 1000},
+    {"name": "tome of ages", "type": "scroll", "heal": 6}, 
+    {"name": "sword of luminity", "type": "sword", "damage": 5}, 
+    {"name": "elf bow", "type": "bow", "damage": 4},
+    {"name": "spear of heaven", "type": "spear", "damage": 1},
+    {"name": "pristine bow", "type": "bow", "damage": 1} 
 ]
 
 legendary_cards = [
-    "prince Alphonse", "tome of ages", 
-    "the Deceiver", "princess Ludmilla"
+    {"name": "prince Alphonse", "type": "axe", "damage": 1000},
+    {"name": "the church", "type": "scroll", "heal": 6}, 
+    {"name": "the Deceiver", "type": "dagger", "damage": 5}, 
+    {"name": "princess Ludmilla", "type": "bow", "damage": 4}, 
 ]
 
 starting_cards = [
@@ -156,10 +182,10 @@ rooms = [
 
 player = {
     "name": "", 
-    "hp": 1,
-    "max_hp": 1, 
+    "hp": 1000,
+    "max_hp": 1000, 
     "deck": starting_cards, 
-    "current room": rooms, 
+    "current room": "", 
     "currency": 0,
     "materials": materials
 }
@@ -171,8 +197,10 @@ babus = {"name": "BABUS THE DECEIVER",
          "damage": 50}
 
 bosses = [ 
-    {"name": "THE BUTCHER", "hp": 30, "damage": 15}, 
-    {"name": "THE CRIMSON KNIGHT", "hp": 60, "damage": 25}, 
+    {"name": "THE BUTCHER", "hp": 30, "damage": 15},
+    {"name": "THE CRAZED DISCIPLE", "hp": 45, "damage": 20}, 
+    {"name": "THE SEWER THING", "hp": 55, "damage": 25}, 
+    {"name": "THE CRIMSON KNIGHT", "hp": 60, "damage": 30}, 
     {"name": "THE ABOMINATION", "hp": 75, "damage": 35}
 ]
 
@@ -183,37 +211,45 @@ enemies = [
     {"name": "agile goblin", "hp": 11, "damage": 11}, 
     {"name": "wolf", "hp": 5, "damage": 9}, 
     {"name": "foot soldier", "hp": 9, "damage": 8},
-    {"name": "vampire", "hp": 10, "damage": 12}, 
+    {"name": "ghoul", "hp": 10, "damage": 12}, 
     {"name": "viper", "hp": 6, "damage": 13},
-    {"name": "zombie", "hp": 12, "damage": 11},
-    {"name": "ghost", "hp": 12, "damage": 8}, 
+    {"name": "runner", "hp": 12, "damage": 11},
+    {"name": "phantasm", "hp": 12, "damage": 8}, 
     {"name": "undead archer", "hp": 8, "damage": 7},
     {"name": "fabricator", "hp": 13, "damage": 14}
+]
+
+danger = [
+    {"name": "worg prime", "hp": 26, "damage": 18}, 
+    {"name": "assassin", "hp": 23, "damage": 24}, 
+    {"name": "goat spawn", "hp": 27, "damage": 33}, 
+    {"name": "interloper", "hp": 30, "damage": 36}, 
+    {"name": "eyesore", "hp": 41, "damage": 23}
 ]
 
 print_intro()
 print("----------------------------------------")
 
-target = None
+room = "battle room"
 room_number = 1
 while room_number <= 10:
-    print(f"ROOM {room_number}/10")
-    target = random.choice(enemies).copy()
+    print(f"{room_number}/10: {room.upper()}")
     if room_number == 10:
         print("--FINAL ROOM: THE THRONE OF THE DECEIVER--")
         print("MONGREL INTRUDER...YOUR DEATH AWAITS!")
         print("It's time to finish this!")
-        target = babus.copy()
-
-    won = battle(player, target)
+        won = battle(player, babus.copy())
+    else:
+        won = enter_room(room, player)
     if won:
         room_number += 1
         print(f"--YOU CONTINUE YOUR JOURNEY WITH {player['hp']} HP REMAINING--")
-        if room_number != 10:
+        if room_number < 10:
             choose_room()
+            enter_room(room, player)
     else:
         room_number = 1
         print(f"--YOU RESTART YOUR JOURNEY WITH {player['hp']} HP--")
-        battle(player, target)
+        room = "battle room"
 
 print("YOU HAVE CONQUERED THE CASTLE OF BABUS")
