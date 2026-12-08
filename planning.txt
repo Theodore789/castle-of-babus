@@ -119,7 +119,7 @@ angelic dust: 10
 
 1. starting room: 
 
-    2...9: win --> choose next room:
+    2...8: win --> choose next room:
         2 choices from 5 rooms
 
 
@@ -128,46 +128,49 @@ angelic dust: 10
 
 10. final boss room
 
+------------------------------------------------------------------------
+
 ---------
-make a function to implement the room (rooms 2-9, room stats not final):
+BATTLE ROOM: 
+face enemies and randomly get: currency, materials, crimson moons.
 
-BATTLE ROOM: up the chance to spawn an additional enemy by 30% at the next room level
+DANGER ROOM: 
+solve riddles and randomly get: 2x of currency, materials and crimson moons.
+if you can't solve the riddle then you fight elite enemies but you will also get the 
+loot if you win.
 
-DANGER ROOM: face elite enemies and get 2x currency and materials,
-and a chance to get new cards if win
+SECRET ROOM: 
+chance to get a new card with pre-determined weights (up the chance using crimson moons) 
+or 5% chance to lose a random card from your deck.
 
-SECRET ROOM: beckon the deceased spirits of the castle for a chance to get a 10-200% bonus amount 
-of currency, materials and cards, but with a 5% chance to lose a random card from your deck 
+SHOP ROOM: 
+buy materials using currency, craft better materials using lesser ones, buy cards with 
+currency and materials, craft cards using materials
 
-SHOP ROOM: select materials to buy and cards to buy and/or craft (randomised cards available) 
-at a fixed cost for the entire duration of the game, using currency and/or materials to get additional 
-materilas and new cards :
-e.g. 
+example crafting:
 common card = 5 royal slabs
 rare card = royal slabs plus common and/or rare materials
 epic card = royal slabs plus rare and/or epic materials
 legendary = royal slabs plus legendary materials
 
-BOSS ROOM: picks a random boss to fight, 
-room completion rewards currency, materials and/or cards
+BOSS ROOM: 
+fight a random boss, get a combination of currency, materials, crimson moons, a random card
 
 ---------
 OTHER TASKS:
-display the enemy level according to the room
+- display the enemy level according to the room
 
-keep track of the total currency and materials
+- keep track of the total currency and materials
 
-make the shop
-add the cards acquired from the shop or from the other rooms beat to the available pool of cards
+- make the shop
+- add the cards acquired from the shop or from the other rooms beat to the available pool of cards
 
-balance the cards and the enemies
+- balance the cards and the enemies
 
-all the cards must be acquirable in a single run
-add achievements
-make speedruning the game doable for the player (at the end of the list of to do tasks for now)
-add easter-eggs
-
-add traps, escape room vibes, mysterious rooms, toombs
+- add achievements
+- add easter-eggs
+- all the cards must be acquirable in a single run
+- make speedruning the game doable for the player
 
 ---------
 FIX:
@@ -175,20 +178,53 @@ the enemy is always selected from the list "enemies" for every room
 it does a double battle
 
 
-player function
-enemy function
-battle function
-choose room function
-enter room function
+---------
+SHOP ROOM: 
+--> spend currency and materials to get new materials and cards
+--> sell materials for currency
+--> 10 random cards to buy or craft
+--> all materials available to buy or crafting
+--> the pool of available cards will only contain the ones that
+the player hasn't acquired yet
+
 
 def browse_shop():
---> pool of 10 random things to buy or craft
-    --> 5 cards to craft or buy ouright
-    --> materials to buy or craft
+--> present all the materials for the player to buy or craft
+--> present 10 random cards from all the entire card pool
+--> only show cards that the player doesn't heaven
+--> the player can buy or craft the displayed items 
+
+
+---------
+SECRET ROOM: 
+--> spin the wheel for a chance to get a new card of any rarity
+common --> 90 weight (initial pool: 5 cards)
+rare --> 75 weight (initial pool: 6 cards)
+epic --> 40 weight (initial pool: 6 cards)
+legendary --> 10 weight (initial pool: 4 cards)
+
+TWIST: 
+trade in crimson moons to up your chances for the rarer cards!
+1 crimson moon effect:
+    --> 80 weight at a rare card
+    --> 50 weight at an epic card
+    --> 15 weight at a legendary card
+
+2 crimson moons effects:
+    --> 85 weight at a rare card
+    --> 55 weight at an epic card
+    --> 20 weight at a legendary card
+
+3 crimson moons effects:
+    --> 90 weight at a rare card
+    --> 60 weight at an epic card
+    --> 25 weight at a legendary card
+
+The crimson moons can be used either individually, or combined for 
+greater impact!
 
 
 def explore_secret():
---> face traps
---> make sacrifices
---> for a chance of a mega bonus
---> this is a win-big-or-lose-big room!
+--> get a card of random rarity based on pre-determined weights
+--> you can give crimson moons to change the weights
+--> 5% chance you get nothing and you lose a random card from your deck
