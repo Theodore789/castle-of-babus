@@ -53,10 +53,34 @@ def browse_shop(player):
     for number, material in enumerate(mats, start=1):
         print(f"{number}. {material['name']} | price: {material['price']}")
     choice = int(input("CHOOSE MATERIALS TO PURCHASE: ")) - 1
-    print(f"YOU HAVE PURCHASED{mats[choice].upper()}")
-    player["currency"] -= material['price']
-    mats[choice] += 1
-    return material
+    item = mats[choice]
+    while item > player["currency"]:
+        print("YOU DO NOT HAVE ENOUGH CURRENCY")
+        choice = int(input("CHOOSE MATERIALS TO PURCHASE: ")) - 1
+        item = mats[choice]
+
+    print(f"YOU HAVE PURCHASED {item}")
+    player["currency"] -= item
+    item += 1
+    return item
+
+
+def get_cards():
+    all_cards = common_cards + rare_cards + epic_cards + legendary_cards
+    card_name = [card["name"] for card in all_cards]
+    offer = random.sample(all_cards, 10)
+    card_prices = {"common": 5, "rare": 10, "epic": 20, "legendary": 40}
+    price = card_prices[card["rarity"]]
+    for number, card in enumerate(offer, start=1):
+        print(f"{number}. {card[card_name]} | price: {card[price]}")
+    choice = int(input("CHOOSE CARDS TO PURCHASE: ")) - 1
+    print(f"YOU HAVE PURCHASED {card[choice]}")
+    player["deck"].append(card)
+    return card
+
+
+def craft():
+    pass
 
 
 def battle(player, enemy):
