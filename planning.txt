@@ -133,15 +133,15 @@ make a function to implement the room (rooms 2-9, room stats not final):
 
 BATTLE ROOM: up the chance to spawn an additional enemy by 30% at the next room level
 
-DANGER ROOM: face strong enemies and get 2x currency and materials,
+DANGER ROOM: face elite enemies and get 2x currency and materials,
 and a chance to get new cards if win
 
 SECRET ROOM: beckon the deceased spirits of the castle for a chance to get a 10-200% bonus amount 
 of currency, materials and cards, but with a 5% chance to lose a random card from your deck 
 
 SHOP ROOM: select materials to buy and cards to buy and/or craft (randomised cards available) 
-at a fixed cost for the entire duration of the game, using currency to buy materials
-but currency and/or materials to get new cards:
+at a fixed cost for the entire duration of the game, using currency and/or materials to get additional 
+materilas and new cards :
 e.g. 
 common card = 5 royal slabs
 rare card = royal slabs plus common and/or rare materials
@@ -149,15 +149,46 @@ epic card = royal slabs plus rare and/or epic materials
 legendary = royal slabs plus legendary materials
 
 BOSS ROOM: picks a random boss to fight, 
-room completion rewards a lot of currency, materials and/or cards
+room completion rewards currency, materials and/or cards
 
 ---------
 OTHER TASKS:
 display the enemy level according to the room
+
 keep track of the total currency and materials
-add the cards acquired from the shop to the available pool of cards
-balance the cards and the enemies
+
 make the shop
+add the cards acquired from the shop or from the other rooms beat to the available pool of cards
+
+balance the cards and the enemies
+
 all the cards must be acquirable in a single run
 add achievements
 make speedruning the game doable for the player (at the end of the list of to do tasks for now)
+add easter-eggs
+
+add traps, escape room vibes, mysterious rooms, toombs
+
+---------
+FIX:
+the enemy is always selected from the list "enemies" for every room
+it does a double battle
+
+
+player function
+enemy function
+battle function
+choose room function
+enter room function
+
+def browse_shop():
+--> pool of 10 random things to buy or craft
+    --> 5 cards to craft or buy ouright
+    --> materials to buy or craft
+
+
+def explore_secret():
+--> face traps
+--> make sacrifices
+--> for a chance of a mega bonus
+--> this is a win-big-or-lose-big room!
