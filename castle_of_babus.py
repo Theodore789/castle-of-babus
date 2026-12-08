@@ -34,24 +34,36 @@ def choose_room():
 def enter_room(room, player):
     if room == "battle room":
         enemy = random.choice(enemies).copy()
-        battle(player, enemy)
     elif room == "danger room":
         enemy = random.choice(danger).copy()
-        battle(player, enemy)
     elif room == "boss room":
         enemy = random.choice(bosses).copy()
-        battle(player, enemy)
+    elif room == "shop room":
+        browse_shop(player)
+        return True
     else:
         print("CURRENTLY IN PRODUCTION")
         return True
     return battle(player, enemy)
 
 
+def browse_shop(player):
+    mats = player["materials"]
+    print(f"AVAILABLE MATERIALS:")
+    for number, material in enumerate(mats, start=1):
+        print(f"{number}. {material['name']} | price: {material['price']}")
+    choice = int(input("CHOOSE MATERIALS TO PURCHASE: ")) - 1
+    print(f"YOU HAVE PURCHASED{mats[choice].upper()}")
+    player["currency"] -= material['price']
+    mats[choice] += 1
+    return material
+
+
 def battle(player, enemy):
     hand = player["deck"].copy()
     print("START OF BATTLE")
     while player["hp"] > 0 and enemy["hp"] > 0:
-        print(f"YOU: {player['hp']} HP, {enemy["name"]}: {enemy['hp']} HP")
+        print(f"YOU: {player['hp']} HP, {enemy['name']}: {enemy['hp']} HP")
         print("AVAILABLE CARDS")
         if not hand: hand = player["deck"].copy()
         for number, card in enumerate(hand, start=1):
@@ -74,34 +86,35 @@ def battle(player, enemy):
             print(f"RESTORED {card['heal']} HP")
         else:
             print(f"{card['damage']} DAMAGE DEALT")
-        print(f"YOUR TURN RESULTS: YOU: {player['hp']} HP, ENEMY: {enemy['hp']} HP")
+        print(f"YOUR TURN RESULTS: YOU: {player['hp']} HP, {enemy['name']}: {enemy['hp']} HP")
 
         if enemy["hp"] > 0:
             print("------------------------------")
             print("--ENEMY TURN--")
             enemy_attack(enemy, player)
             print(f"{enemy['damage']} DAMAGE TAKEN")
-            print(f"ENEMY TURN RESULT: YOU: {player['hp']} HP, ENEMY: {enemy['hp']} HP")
+            print(f"ENEMY TURN RESULT: YOU: {player['hp']} HP, {enemy['name']}: {enemy['hp']} HP")
 
     print("------------------------------")
     if enemy["hp"] == 0:
         print("YOU HAVE WON")
-        player["currency"] += random.randint(1, 3)
+        gain = random.randint(1, 3)
+        player["currency"] += gain
         weights = [material["weight"] for material in player["materials"]]
         drop = random.choices(player["materials"], 
                                weights=weights)[0]
           
         drop["count"] += 1
         print("----------") 
-        print(f"ROYAL SLABS GAINED: {player["currency"]}, NEW MATERIALS GAINED: {drop["name"]}")
+        print(f"ROYAL SLABS GAINED: {gain}, NEW MATERIALS GAINED: {drop["name"]}")
         print("----------")
     else:
         print("YOU HAVE DIED")
         print("YOUR FOOLISHNESS HAS COST YOU EVERYTHING")
         player["currency"] = 0
 
-        for mat in drop["count"]:
-            mat["count"] = 0
+        for material in player["materials"]:
+            material["count"] = 0
 
         player["hp"] = player["max_hp"]
 
@@ -182,8 +195,8 @@ rooms = [
 
 player = {
     "name": "", 
-    "hp": 1000,
-    "max_hp": 1000, 
+    "hp": start_hp,
+    "max_hp": start_hp, 
     "deck": starting_cards, 
     "current room": "", 
     "currency": 0,
@@ -245,8 +258,7 @@ while room_number <= 10:
         room_number += 1
         print(f"--YOU CONTINUE YOUR JOURNEY WITH {player['hp']} HP REMAINING--")
         if room_number < 10:
-            choose_room()
-            enter_room(room, player)
+            room = choose_room()
     else:
         room_number = 1
         print(f"--YOU RESTART YOUR JOURNEY WITH {player['hp']} HP--")
