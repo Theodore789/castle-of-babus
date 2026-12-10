@@ -40,6 +40,8 @@ def enter_room(room, player):
         enemy = random.choice(bosses).copy()
     elif room == "shop room":
         browse_shop(player)
+        get_cards()
+        craft()
         return True
     else:
         print("CURRENTLY IN PRODUCTION")
@@ -49,20 +51,17 @@ def enter_room(room, player):
 
 def browse_shop(player):
     mats = player["materials"]
-    print(f"AVAILABLE MATERIALS:")
+    print("AVAILABLE MATERIALS: ")
     for number, material in enumerate(mats, start=1):
-        print(f"{number}. {material['name']} | price: {material['price']}")
+        print(f"{number}. {material['name']}: {material['price']} RS")
     choice = int(input("CHOOSE MATERIALS TO PURCHASE: ")) - 1
     item = mats[choice]
-    while item > player["currency"]:
+    if player["currency"] >= item["price"]:
+        print(f"YOU HAVE PURCHASED {item['name']}")
+        player["currency"] -= item["price"]
+        item += 1
+    else:
         print("YOU DO NOT HAVE ENOUGH CURRENCY")
-        choice = int(input("CHOOSE MATERIALS TO PURCHASE: ")) - 1
-        item = mats[choice]
-
-    print(f"YOU HAVE PURCHASED {item}")
-    player["currency"] -= item
-    item += 1
-    return item
 
 
 def get_cards():
@@ -70,16 +69,27 @@ def get_cards():
     card_name = [card["name"] for card in all_cards]
     offer = random.sample(all_cards, 10)
     card_prices = {"common": 5, "rare": 10, "epic": 20, "legendary": 40}
+    for card in common_cards:
+        card["rarity"] = "common"
+    for card in rare_cards:
+        card["rarity"] = "rare"
+    for card in epic_cards:
+        card["rarity"] = "epic"
+    for card in legendary_cards:
+        card["rarity"] = "legendary"
     price = card_prices[card["rarity"]]
     for number, card in enumerate(offer, start=1):
-        print(f"{number}. {card[card_name]} | price: {card[price]}")
+        print(f"{number}. {card_name[card]} | price: {price}")
+
     choice = int(input("CHOOSE CARDS TO PURCHASE: ")) - 1
-    print(f"YOU HAVE PURCHASED {card[choice]}")
+    item = offer[choice]
+    print(f"YOU HAVE PURCHASED {item}")
     player["deck"].append(card)
-    return card
+    return item
 
 
 def craft():
+
     pass
 
 
@@ -143,7 +153,7 @@ def battle(player, enemy):
         player["hp"] = player["max_hp"]
 
     print("END OF BATTLE")
-    print(f"RESULTS: {player['name']}: {player['hp']}/{player['max_hp']} HP | enemy: {enemy['hp']} HP")
+    print(f"RESULTS: {player['name']}: {player['hp']}/{player['max_hp']} HP | {enemy['name']}: {enemy['hp']} HP")
 
     return enemy["hp"] == 0
 
@@ -270,9 +280,11 @@ print("----------------------------------------")
 room = "battle room"
 room_number = 1
 while room_number <= 10:
-    print(f"{room_number}/10: {room.upper()}")
+    if room_number < 10:
+        print(f"{room_number}/10: {room.upper()}")
     if room_number == 10:
-        print("--FINAL ROOM: THE THRONE OF THE DECEIVER--")
+        print("----------------------------------------------------")
+        print("-- 10/10 FINAL ROOM: THE THRONE OF THE DECEIVER--")
         print("MONGREL INTRUDER...YOUR DEATH AWAITS!")
         print("It's time to finish this!")
         won = battle(player, babus.copy())
